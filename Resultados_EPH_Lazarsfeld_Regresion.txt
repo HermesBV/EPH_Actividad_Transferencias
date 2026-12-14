@@ -1,0 +1,293 @@
+================================================================================
+RESULTADOS EPH - LAZARSFELD Y REGRESIONES LOGÍSTICAS
+================================================================================
+
+
+################################################################################
+0. METADATA METODOLÓGICA
+################################################################################
+Variable dependiente: ESTADO_BIN
+Codificación: Activo = 1; Inactivo = 0.
+Activo agrupa ocupados y desocupados.
+Muestra: personas de 16 años o más en hogares de deciles 1 a 5 de DECIFR.
+Tratamiento de hogares sin ingresos: Se excluyen hogares sin ingresos, código DECIFR=00/0, por recomendación metodológica docente, tratándolos como sin datos.
+Menores en hogar: Con Menores si algún integrante del hogar tiene CH06 < 16.
+Rangos etarios usados en regresiones: 16-24, 25-44, 45-59, 60+.
+Región: Incluida solo como regresión simple; excluida de la múltiple por bajo R2 simple.
+Regresiones ponderadas: True
+Ponderador original: PONDERA
+Ponderador usado en regresiones: PESO_REG
+Normalización: PONDERA normalizado luego de filtros para que la suma de pesos sea igual al N efectivo de la regresión.
+N efectivo regresiones: 12424
+Suma de PONDERA en df_reg: 7015119.0
+Suma de PESO_REG en df_reg: 12424.0
+Media de PESO_REG: 1.0
+Mínimo de PESO_REG: 0.03719167130308124
+Máximo de PESO_REG: 13.153454417523067
+Modelo múltiple: ESTADO_BIN ~ C(CH04_NOM, Treatment(reference="HOMBRE")) + C(V5, Treatment(reference="No Percibe")) + C(NIVEL_EDU_CAT, Treatment(reference="Alto")) + C(MENORES_HOGAR, Treatment(reference="Con Menores")) + C(RANGO_ETARIO, Treatment(reference="16-24"))
+Nota inferencial: Los modelos son regresiones logísticas ponderadas con PONDERA normalizado a N efectivo. Esto incorpora pesos de expansión, pero no corrige completamente el diseño muestral complejo de la EPH, como estratos, conglomerados o errores estándar survey.
+
+
+################################################################################
+0.1. CHEQUEOS DE BASE Y CATEGORÍAS
+################################################################################
+N efectivo df_reg: 12424
+Suma de PONDERA: 7015119.000000
+Media de PONDERA: 564.642547
+Mínimo de PONDERA: 21.000000
+Máximo de PONDERA: 7427.000000
+Suma de PESO_REG: 12424.000000
+Media de PESO_REG: 1.000000
+Mínimo de PESO_REG: 0.037192
+Máximo de PESO_REG: 13.153454
+Categorías CH04_NOM: ['HOMBRE', 'MUJER']
+Categorías V5: ['No Percibe', 'Percibe']
+Categorías NIVEL_EDU_CAT: ['Alto', 'Bajo']
+Categorías MENORES_HOGAR: ['Con Menores', 'Sin Menores']
+Categorías RANGO_ETARIO: ['16-24', '25-44', '45-59', '60+']
+Categorías REGION: ['Cuyo', 'Gran Buenos Aires', 'Noreste', 'Noroeste', 'Pampeana', 'Patagonia']
+
+
+################################################################################
+0.2. DIAGNÓSTICO DE PONDERADORES
+################################################################################
+Resumen de comparación entre modelos ponderados y no ponderados:
+                        Modelo  R2_ponderado  R2_sin_ponderar  Diferencia_R2  Max_diff_abs_coef  Coeficientes_iguales_1e8  Coeficientes_iguales_1e6
+                  Simple: Sexo      0.053408         0.048669       0.004739           0.150678                     False                     False
+   Simple: V5 (Transferencias)      0.015558         0.008865       0.006693           0.108298                     False                     False
+       Simple: Nivel Educativo      0.031935         0.037639      -0.005704           0.097971                     False                     False
+Simple: Menores en Hogar (<16)      0.038654         0.026312       0.012342           0.154194                     False                     False
+          Simple: Rango Etario      0.336517         0.346462      -0.009944           0.212281                     False                     False
+                Simple: Región      0.001389         0.002333      -0.000944           0.090804                     False                     False
+             Múltiple Completo      0.392136         0.400238      -0.008101           0.234585                     False                     False
+
+Todos los coeficientes ponderados/no ponderados iguales a 1e-8: False
+Todos los coeficientes ponderados/no ponderados iguales a 1e-6: False
+Máxima diferencia en prueba de pesos extremos: 0.398794318203086
+
+Comparación de coeficientes ponderados vs no ponderados:
+                        Modelo                                                            Variable  Coef_ponderado  Coef_sin_ponderar  Diferencia  Diferencia_abs
+                  Simple: Sexo                                                           Intercept        0.586241           0.435563    0.150678        0.150678
+                  Simple: Sexo                 C(CH04_NOM, Treatment(reference="HOMBRE"))[T.MUJER]       -0.825055          -0.784178   -0.040878        0.040878
+   Simple: V5 (Transferencias)                                                           Intercept       -0.002538          -0.089186    0.086648        0.086648
+   Simple: V5 (Transferencias)                 C(V5, Treatment(reference="No Percibe"))[T.Percibe]        0.504639           0.396341    0.108298        0.108298
+       Simple: Nivel Educativo                                                           Intercept        0.426401           0.328429    0.097971        0.097971
+       Simple: Nivel Educativo               C(NIVEL_EDU_CAT, Treatment(reference="Alto"))[T.Bajo]       -0.627691          -0.682086    0.054396        0.054396
+Simple: Menores en Hogar (<16)                                                           Intercept        0.516446           0.362252    0.154194        0.154194
+Simple: Menores en Hogar (<16) C(MENORES_HOGAR, Treatment(reference="Con Menores"))[T.Sin Menores]       -0.698150          -0.585746   -0.112404        0.112404
+          Simple: Rango Etario                                                           Intercept       -0.586508          -0.798790    0.212281        0.212281
+          Simple: Rango Etario              C(RANGO_ETARIO, Treatment(reference="16-24"))[T.25-44]        1.711433           1.886784   -0.175350        0.175350
+          Simple: Rango Etario              C(RANGO_ETARIO, Treatment(reference="16-24"))[T.45-59]        1.751385           1.817007   -0.065622        0.065622
+          Simple: Rango Etario                C(RANGO_ETARIO, Treatment(reference="16-24"))[T.60+]       -1.000604          -0.849121   -0.151482        0.151482
+                Simple: Región                                                           Intercept        0.152120           0.061316    0.090804        0.090804
+                Simple: Región                                      C(REGION)[T.Gran Buenos Aires]        0.021141           0.031500   -0.010359        0.010359
+                Simple: Región                                                C(REGION)[T.Noreste]       -0.160426          -0.107126   -0.053300        0.053300
+                Simple: Región                                               C(REGION)[T.Noroeste]       -0.005099           0.018183   -0.023282        0.023282
+                Simple: Región                                               C(REGION)[T.Pampeana]       -0.097668          -0.142501    0.044833        0.044833
+                Simple: Región                                              C(REGION)[T.Patagonia]       -0.177157          -0.196705    0.019548        0.019548
+             Múltiple Completo                                                           Intercept        0.147954          -0.086631    0.234585        0.234585
+             Múltiple Completo                 C(CH04_NOM, Treatment(reference="HOMBRE"))[T.MUJER]       -1.087540          -1.088962    0.001422        0.001422
+             Múltiple Completo                 C(V5, Treatment(reference="No Percibe"))[T.Percibe]        0.161323           0.070791    0.090532        0.090532
+             Múltiple Completo               C(NIVEL_EDU_CAT, Treatment(reference="Alto"))[T.Bajo]       -0.584229          -0.553378   -0.030852        0.030852
+             Múltiple Completo C(MENORES_HOGAR, Treatment(reference="Con Menores"))[T.Sin Menores]        0.032797           0.062851   -0.030053        0.030053
+             Múltiple Completo              C(RANGO_ETARIO, Treatment(reference="16-24"))[T.25-44]        1.800253           1.997268   -0.197015        0.197015
+             Múltiple Completo              C(RANGO_ETARIO, Treatment(reference="16-24"))[T.45-59]        1.917765           2.006309   -0.088544        0.088544
+             Múltiple Completo                C(RANGO_ETARIO, Treatment(reference="16-24"))[T.60+]       -0.873576          -0.729696   -0.143880        0.143880
+
+Prueba de pesos extremos:
+                                                           Variable  Coef_PESO_REG  Coef_PESO_TEST_EXTREMO  Diferencia  Diferencia_abs
+                                                          Intercept       0.147954                0.316676    0.168722        0.168722
+                C(CH04_NOM, Treatment(reference="HOMBRE"))[T.MUJER]      -1.087540               -1.023680    0.063860        0.063860
+                C(V5, Treatment(reference="No Percibe"))[T.Percibe]       0.161323                0.138456   -0.022867        0.022867
+              C(NIVEL_EDU_CAT, Treatment(reference="Alto"))[T.Bajo]      -0.584229               -0.680037   -0.095808        0.095808
+C(MENORES_HOGAR, Treatment(reference="Con Menores"))[T.Sin Menores]       0.032797                0.154137    0.121340        0.121340
+             C(RANGO_ETARIO, Treatment(reference="16-24"))[T.25-44]       1.800253                1.401459   -0.398794        0.398794
+             C(RANGO_ETARIO, Treatment(reference="16-24"))[T.45-59]       1.917765                1.732742   -0.185023        0.185023
+               C(RANGO_ETARIO, Treatment(reference="16-24"))[T.60+]      -0.873576               -1.010626   -0.137050        0.137050
+
+
+################################################################################
+1. TABLAS DE LAZARSFELD
+################################################################################
+
+--------------------------------------------------------------------------------
+RELACIÓN ORIGINAL: Condición de actividad según percepción de transferencias (V5)
+--------------------------------------------------------------------------------
+Estadísticos: Chi²=143.74; Gamma=-0.247; p=<0.0001 (*)
+
+Tabla:
+V5              No Percibe  Percibe     Total
+    ESTADO_NOM                               
+Abs Activo         4630.45  1963.13   6593.58
+    Inactivo       4642.22  1188.20   5830.42
+    Total          9272.67  3151.33  12424.00
+%   Activo           49.94    62.30     53.07
+    Inactivo         50.06    37.70     46.93
+    Total           100.00   100.00    100.00
+
+--------------------------------------------------------------------------------
+PARCIAL CONTROLANDO POR SEXO: HOMBRE | Condición de actividad según V5
+--------------------------------------------------------------------------------
+Estadísticos: Chi²=116.81; Gamma=-0.379; p=<0.0001 (*)
+
+Tabla:
+V5              No Percibe  Percibe    Total
+    ESTADO_NOM                              
+Abs Activo         2607.46   955.75  3563.21
+    Inactivo       1701.53   281.09  1982.62
+    Total          4308.99  1236.84  5545.83
+%   Activo           60.51    77.27    64.25
+    Inactivo         39.49    22.73    35.75
+    Total           100.00   100.00   100.00
+
+--------------------------------------------------------------------------------
+PARCIAL CONTROLANDO POR SEXO: MUJER | Condición de actividad según V5
+--------------------------------------------------------------------------------
+Estadísticos: Chi²=78.41; Gamma=-0.235; p=<0.0001 (*)
+
+Tabla:
+V5              No Percibe  Percibe    Total
+    ESTADO_NOM                              
+Abs Activo         2022.99  1007.38  3030.37
+    Inactivo       2940.69   907.11  3847.80
+    Total          4963.67  1914.49  6878.17
+%   Activo           40.76    52.62    44.06
+    Inactivo         59.24    47.38    55.94
+    Total           100.00   100.00   100.00
+
+
+################################################################################
+2. REGRESIONES LOGÍSTICAS PONDERADAS
+################################################################################
+
+Chequeo OK: no aparecen coeficientes 'Sin Datos' en las regresiones.
+
+--------------------------------------------------------------------------------
+MODELO: Simple: Sexo
+--------------------------------------------------------------------------------
+N observaciones: 12424
+N ponderado o N efectivo: 12424.000000
+Ponderado: Sí
+Log-Likelihood: -8334.583451
+LL-Null: -8588.206511
+R2 Nagelkerke: 0.053408
+
+Coeficientes:
+                                           Variable  Coeficiente  Error_std          z       p_value  OR_exp_coef  IC95_inf_OR  IC95_sup_OR
+                                          Intercept     0.586241   0.028018  20.923457  3.274889e-97     1.797220     1.701186     1.898674
+C(CH04_NOM, Treatment(reference="HOMBRE"))[T.MUJER]    -0.825055   0.037080 -22.250817 1.107574e-109     0.438211     0.407494     0.471244
+
+--------------------------------------------------------------------------------
+MODELO: Simple: V5 (Transferencias)
+--------------------------------------------------------------------------------
+N observaciones: 12424
+N ponderado o N efectivo: 12424.000000
+Ponderado: Sí
+Log-Likelihood: -8515.388856
+LL-Null: -8588.206511
+R2 Nagelkerke: 0.015558
+
+Coeficientes:
+                                           Variable  Coeficiente  Error_std         z      p_value  OR_exp_coef  IC95_inf_OR  IC95_sup_OR
+                                          Intercept    -0.002538   0.020770 -0.122195 9.027446e-01     0.997465     0.957676     1.038908
+C(V5, Treatment(reference="No Percibe"))[T.Percibe]     0.504639   0.042218 11.953113 6.253836e-33     1.656387     1.524845     1.799277
+
+--------------------------------------------------------------------------------
+MODELO: Simple: Nivel Educativo
+--------------------------------------------------------------------------------
+N observaciones: 12424
+N ponderado o N efectivo: 12424.000000
+Ponderado: Sí
+Log-Likelihood: -8437.804539
+LL-Null: -8588.206511
+R2 Nagelkerke: 0.031935
+
+Coeficientes:
+                                             Variable  Coeficiente  Error_std          z      p_value  OR_exp_coef  IC95_inf_OR  IC95_sup_OR
+                                            Intercept     0.426401   0.025422  16.772849 3.855679e-63     1.531734     1.457284     1.609989
+C(NIVEL_EDU_CAT, Treatment(reference="Alto"))[T.Bajo]    -0.627691   0.036407 -17.240848 1.311002e-66     0.533823     0.497059     0.573307
+
+--------------------------------------------------------------------------------
+MODELO: Simple: Menores en Hogar (<16)
+--------------------------------------------------------------------------------
+N observaciones: 12424
+N ponderado o N efectivo: 12424.000000
+Ponderado: Sí
+Log-Likelihood: -8405.688707
+LL-Null: -8588.206511
+R2 Nagelkerke: 0.038654
+
+Coeficientes:
+                                                           Variable  Coeficiente  Error_std          z      p_value  OR_exp_coef  IC95_inf_OR  IC95_sup_OR
+                                                          Intercept     0.516446   0.027865  18.534134 1.095383e-76     1.676061     1.586980     1.770143
+C(MENORES_HOGAR, Treatment(reference="Con Menores"))[T.Sin Menores]    -0.698150   0.036867 -18.937040 5.648485e-80     0.497505     0.462824     0.534784
+
+--------------------------------------------------------------------------------
+MODELO: Simple: Rango Etario
+--------------------------------------------------------------------------------
+N observaciones: 12424
+N ponderado o N efectivo: 12424.000000
+Ponderado: Sí
+Log-Likelihood: -6783.957811
+LL-Null: -8588.206511
+R2 Nagelkerke: 0.336517
+
+Coeficientes:
+                                              Variable  Coeficiente  Error_std          z       p_value  OR_exp_coef  IC95_inf_OR  IC95_sup_OR
+                                             Intercept    -0.586508   0.043921 -13.353745  1.126404e-40     0.556266     0.510384     0.606273
+C(RANGO_ETARIO, Treatment(reference="16-24"))[T.25-44]     1.711433   0.055718  30.715807 3.501131e-207     5.536891     4.964077     6.175804
+C(RANGO_ETARIO, Treatment(reference="16-24"))[T.45-59]     1.751385   0.065684  26.663898 1.234971e-156     5.762578     5.066484     6.554309
+  C(RANGO_ETARIO, Treatment(reference="16-24"))[T.60+]    -1.000604   0.064092 -15.611928  6.038386e-55     0.367657     0.324256     0.416868
+
+--------------------------------------------------------------------------------
+MODELO: Simple: Región
+--------------------------------------------------------------------------------
+N observaciones: 12424
+N ponderado o N efectivo: 12424.000000
+Ponderado: Sí
+Log-Likelihood: -8581.742250
+LL-Null: -8588.206511
+R2 Nagelkerke: 0.001389
+
+Coeficientes:
+                      Variable  Coeficiente  Error_std         z  p_value  OR_exp_coef  IC95_inf_OR  IC95_sup_OR
+                     Intercept     0.152120   0.066563  2.285347 0.022293     1.164300     1.021895     1.326550
+C(REGION)[T.Gran Buenos Aires]     0.021141   0.071554  0.295460 0.767642     1.021367     0.887717     1.175137
+          C(REGION)[T.Noreste]    -0.160426   0.097599 -1.643728 0.100232     0.851781     0.703480     1.031345
+         C(REGION)[T.Noroeste]    -0.005099   0.083259 -0.061239 0.951169     0.994914     0.845114     1.171268
+         C(REGION)[T.Pampeana]    -0.097668   0.076222 -1.281361 0.200067     0.906950     0.781093     1.053086
+        C(REGION)[T.Patagonia]    -0.177157   0.122952 -1.440863 0.149623     0.837649     0.658272     1.065905
+
+--------------------------------------------------------------------------------
+MODELO: Múltiple Completo
+--------------------------------------------------------------------------------
+N observaciones: 12424
+N ponderado o N efectivo: 12424.000000
+Ponderado: Sí
+Log-Likelihood: -6427.922727
+LL-Null: -8588.206511
+R2 Nagelkerke: 0.392136
+
+Coeficientes:
+                                                           Variable  Coeficiente  Error_std          z       p_value  OR_exp_coef  IC95_inf_OR  IC95_sup_OR
+                                                          Intercept     0.147954   0.067876   2.179761  2.927520e-02     1.159460     1.015031     1.324439
+                C(CH04_NOM, Treatment(reference="HOMBRE"))[T.MUJER]    -1.087540   0.046078 -23.602317 3.648619e-123     0.337045     0.307940     0.368900
+                C(V5, Treatment(reference="No Percibe"))[T.Percibe]     0.161323   0.058087   2.777290  5.481429e-03     1.175065     1.048621     1.316756
+              C(NIVEL_EDU_CAT, Treatment(reference="Alto"))[T.Bajo]    -0.584229   0.045302 -12.896385  4.717136e-38     0.557535     0.510166     0.609303
+C(MENORES_HOGAR, Treatment(reference="Con Menores"))[T.Sin Menores]     0.032797   0.056154   0.584057  5.591822e-01     1.033341     0.925647     1.153565
+             C(RANGO_ETARIO, Treatment(reference="16-24"))[T.25-44]     1.800253   0.059305  30.355686 2.113814e-202     6.051179     5.387152     6.797054
+             C(RANGO_ETARIO, Treatment(reference="16-24"))[T.45-59]     1.917765   0.069345  27.655247 2.413432e-168     6.805732     5.940840     7.796537
+               C(RANGO_ETARIO, Treatment(reference="16-24"))[T.60+]    -0.873576   0.070078 -12.465778  1.147469e-35     0.417456     0.363882     0.478918
+
+
+################################################################################
+3. RESUMEN DE AJUSTE
+################################################################################
+                        Modelo     N  N_ponderado_o_N Ponderado  R2_Nagelkerke
+                  Simple: Sexo 12424          12424.0        Sí       0.053408
+   Simple: V5 (Transferencias) 12424          12424.0        Sí       0.015558
+       Simple: Nivel Educativo 12424          12424.0        Sí       0.031935
+Simple: Menores en Hogar (<16) 12424          12424.0        Sí       0.038654
+          Simple: Rango Etario 12424          12424.0        Sí       0.336517
+                Simple: Región 12424          12424.0        Sí       0.001389
+             Múltiple Completo 12424          12424.0        Sí       0.392136
